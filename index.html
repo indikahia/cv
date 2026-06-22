@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indika Gunaratne · Senior Systems Engineer</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- reset & base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            color: #1e2a3a;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 20, 40, 0.10);
+            overflow: hidden;
+            padding: 2.5rem 2.8rem;
+        }
+
+        /* ----- typography ----- */
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1a2b;
+            margin-bottom: 0.1rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #2b4b6f;
+            margin-bottom: 0.25rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3e5f7e;
+            background: #e9eef5;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            margin: 0.4rem 0 0.8rem;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f293f;
+            border-bottom: 3px solid #d0deed;
+            padding-bottom: 0.3rem;
+            margin: 2rem 0 1.2rem 0;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1a334b;
+            margin: 0.2rem 0 0.1rem;
+        }
+
+        a {
+            color: #1f6390;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        a:hover {
+            color: #0d3b5a;
+            text-decoration: underline;
+        }
+
+        /* ----- contact header ----- */
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.4rem;
+            font-size: 0.95rem;
+            color: #2d4a66;
+            margin-top: 0.3rem;
+        }
+        .contact-info i {
+            width: 1.3rem;
+            color: #1f6390;
+        }
+        .contact-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .badge-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-top: 0.2rem;
+        }
+        .badge-links a {
+            background: #e9eff6;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1f4a6e;
+            transition: 0.15s;
+        }
+        .badge-links a:hover {
+            background: #d0deed;
+            text-decoration: none;
+            color: #0c2b44;
+        }
+
+        /* ----- summary ----- */
+        .summary-box {
+            background: #f0f5fb;
+            border-radius: 18px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0 1.8rem;
+            border-left: 6px solid #1f6390;
+            font-size: 1rem;
+        }
+
+        /* ----- skills grid (table replacement) ----- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 2rem;
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            margin: 0.8rem 0 0.6rem;
+            border: 1px solid #e2ebf5;
+        }
+        .skill-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+            font-size: 0.95rem;
+            padding: 0.2rem 0;
+            border-bottom: 1px dashed #e2ebf5;
+        }
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+        .skill-cat {
+            font-weight: 600;
+            color: #1a3f5c;
+            min-width: 7.5rem;
+            flex-shrink: 0;
+        }
+        .skill-desc {
+            color: #1f3348;
+        }
+
+        /* ----- experience entries ----- */
+        .exp-block {
+            margin-bottom: 1.8rem;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.3rem 1rem;
+        }
+        .exp-company {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0d2f49;
+        }
+        .exp-company i {
+            color: #1f6390;
+            margin-right: 0.3rem;
+            font-size: 0.9rem;
+        }
+        .exp-date {
+            font-size: 0.85rem;
+            color: #4a6b89;
+            background: #eef3f9;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+        .exp-sub {
+            font-size: 0.9rem;
+            color: #385a79;
+            margin: 0.1rem 0 0.3rem;
+        }
+        .exp-desc {
+            padding-left: 0.2rem;
+            list-style: none;
+            margin-top: 0.3rem;
+        }
+        .exp-desc li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+            color: #1f344b;
+        }
+        .exp-desc li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1f6390;
+            font-weight: 600;
+        }
+
+        /* ----- projects (inline) ----- */
+        .project-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.4rem;
+            margin: 0.2rem 0 0.2rem 1.2rem;
+            font-size: 0.95rem;
+        }
+        .project-list strong {
+            color: #1a3f5c;
+        }
+
+        /* ----- education table (styled as cards) ----- */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 2rem;
+            margin: 0.6rem 0 0.4rem;
+        }
+        .edu-item {
+            display: flex;
+            flex-direction: column;
+            background: #f8faff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid #e6eef9;
+        }
+        .edu-item .degree {
+            font-weight: 600;
+            color: #0b2a42;
+        }
+        .edu-item .inst {
+            font-size: 0.92rem;
+            color: #2e4d6b;
+        }
+        .edu-item .year {
+            font-size: 0.8rem;
+            color: #5b7b9a;
+            margin-top: 0.1rem;
+        }
+        .edu-item .note {
+            font-size: 0.85rem;
+            color: #3a5b79;
+            margin-top: 0.2rem;
+            border-top: 1px dashed #d6e2f0;
+            padding-top: 0.3rem;
+        }
+
+        /* ----- certs & volunteering ----- */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 2.5rem;
+            margin: 0.4rem 0;
+        }
+        .cert-list,
+        .vol-list {
+            list-style: none;
+            padding: 0;
+        }
+        .cert-list li,
+        .vol-list li {
+            padding: 0.2rem 0 0.2rem 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        .cert-list li::before,
+        .vol-list li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #1f6390;
+            font-size: 0.7rem;
+            top: 0.4rem;
+        }
+        .vol-list li::before {
+            content: "▸";
+            font-size: 1rem;
+            top: 0.2rem;
+        }
+
+        .extra-item {
+            background: #f8faff;
+            border-radius: 14px;
+            padding: 0.8rem 1.4rem;
+            margin-top: 0.8rem;
+            border: 1px solid #e6eef9;
+            display: inline-block;
+        }
+
+        /* ----- footer / misc ----- */
+        .footnote {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid #e6eef9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #3f5f7d;
+        }
+
+        /* ----- responsive ----- */
+        @media (max-width: 820px) {
+            .container {
+                padding: 1.8rem 1.5rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem 1.2rem;
+            }
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 0.2rem;
+            }
+            .header-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .contact-info {
+                gap: 0.2rem 0.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .badge-links a {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.2rem 0.8rem;
+                border-radius: 18px;
+            }
+            .summary-box {
+                padding: 1rem 1.2rem;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .project-list {
+                margin-left: 0.4rem;
+            }
+        }
+
+        /* small print */
+        .text-muted {
+            color: #4d6e8d;
+        }
+        .mt-1 {
+            margin-top: 0.4rem;
+        }
+        .mb-0 {
+            margin-bottom: 0;
+        }
+        .inline-icon {
+            margin-right: 0.3rem;
+            color: #1f6390;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header-row">
+            <div>
+                <h1>Indika Gunaratne</h1>
+                <div class="subhead">Senior Systems Engineer</div>
+                <div class="tagline">
+                    <i class="fas fa-cloud" style="margin-right:0.4rem;"></i>
+                    Cloud &amp; Hybrid Infrastructure · Data Center Management · Cybersecurity Compliance
+                </div>
+            </div>
+            <div class="badge-links">
+                <a href="mailto:indika.hia@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                <a href="https://linkedin.com/in/indika-gunaratne" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://qiwa.sa/public/user/8a36a459-6c20-41f1-aaa5-f55804daf016" target="_blank"><i class="fas fa-briefcase"></i> Qiwa</a>
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <span><i class="fas fa-phone-alt"></i> +94 760 350 656 (WhatsApp)</span>
+            <span><i class="fas fa-map-pin"></i> 632/3A Arawwala, Pannipitiya, Sri Lanka</span>
+            <span><i class="fas fa-calendar-alt"></i> Born 25 Nov 1977 · 48+</span>
+        </div>
+
+        <!-- ===== SUMMARY ===== -->
+        <div class="summary-box">
+            <i class="fas fa-quote-left" style="color:#1f6390; opacity:0.5; margin-right:0.4rem;"></i>
+            Results-driven Systems Engineer with <strong>20+ years</strong> in data center management, hybrid cloud migration, and cybersecurity. Proven ability to manage infrastructure for <strong>14,000+ employees</strong>, implement Hyper‑V clusters, and lead Saudi Aramco third‑party compliance. Strong communicator with leadership roles in Toastmasters and PTA. Seeking senior technical roles in systems administration or cloud engineering.
+        </div>
+
+        <!-- ===== SKILLS ===== -->
+        <h2><i class="fas fa-code" style="margin-right:0.5rem; color:#1f6390;"></i>Core Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item"><span class="skill-cat">Cloud &amp; Virtualization</span><span class="skill-desc">Microsoft Azure (AZ‑104), Office 365, MS Exchange, Hyper‑V clusters, HP hardware virtualization, Azure Entra ID proxy</span></div>
+            <div class="skill-item"><span class="skill-cat">Systems &amp; Backup</span><span class="skill-desc">VERITAS Backup Exec (10d–24), NetBackup, HP 3PAR StoreServ, SSL for IBM MAXIMO, Dynamics AX</span></div>
+            <div class="skill-item"><span class="skill-cat">Networking &amp; Security</span><span class="skill-desc">Cisco core networks (fiber design), Saudi Aramco 3rd‑party cybersecurity compliance, CCTV &amp; biometric systems</span></div>
+            <div class="skill-item"><span class="skill-cat">Tools &amp; Content</span><span class="skill-desc">Adobe Premiere Pro (YouTube 65K followers), SCCM training</span></div>
+            <div class="skill-item"><span class="skill-cat">Soft Skills</span><span class="skill-desc">Communication, leadership, content creation, video editing</span></div>
+        </div>
+
+        <!-- ===== WORK EXPERIENCE ===== -->
+        <h2><i class="fas fa-briefcase" style="margin-right:0.5rem; color:#1f6390;"></i>Work Experience</h2>
+
+        <!-- Safari Group -->
+        <div class="exp-block">
+            <div class="exp-header">
+                <span class="exp-company"><i class="fas fa-building"></i> Safari Group · Saudi Arabia</span>
+                <span class="exp-date">04/2013 – 04/2025</span>
+            </div>
+            <div class="exp-sub">Senior Systems Engineer / Administrator · <span class="text-muted">www.safari.com.sa</span></div>
+            <ul class="exp-desc">
+                <li>Managed complete data center serving critical projects and <strong>14,000+ employees</strong>.</li>
+                <li>Implemented Hyper‑V cluster, HP hardware‑based virtualization and fully automated Veritas backup system.</li>
+                <li>Collaborated on migration from on‑premises to hybrid cloud for Microsoft Exchange, Office 365, Dynamics AX, and IBM Maximo.</li>
+                <li>Implemented SSL certificates – wildcard and multi‑domain.</li>
+                <li>Upgraded CCTV, fingerprint, finger vein, and face detection biometric systems.</li>
+                <li>Maintained Cisco‑based core network and supported fiber network design.</li>
+                <li>Deployed online remote data center using Edarabh &amp; Microsoft Azure.</li>
+                <li>Added on‑premises application remote access via Microsoft Entra ID application proxy.</li>
+                <li>Created and enforced IT Group Policy documentation aligned with industry standards.</li>
+                <li>Implemented NIST 800‑88 data sanitization standards.</li>
+                <li>Obtained <strong>Saudi Aramco Third‑Party Cybersecurity Compliance Certificate</strong> for Safari Co, QSS Robotics co, and Safari Oil &amp; Gas co.</li>
+            </ul>
+        </div>
+
+        <!-- Quantum Engineering -->
+        <div class="exp-block">
+            <div class="exp-header">
+                <span class="exp-company"><i class="fas fa-globe-americas"></i> Quantum Engineering · Sri Lanka / USA</span>
+                <span class="exp-date">05/2012 – 02/2013</span>
+            </div>
+            <div class="exp-sub">Engineer · <span class="text-muted">www.quantumbpo.com</span></div>
+            <ul class="exp-desc">
+                <li>Engineering coordination for rebar detailing &amp; estimation projects for the USA market.</li>
+                <li>Liaison between Sri Lanka office (Colombo 03) and USA office (Wilmington, DE).</li>
+            </ul>
+        </div>
+
+        <!-- DMS Electronics -->
+        <div class="exp-block">
+            <div class="exp-header">
+                <span class="exp-company"><i class="fas fa-microchip"></i> DMS ELECTRONICS LTD · Colombo 07, Sri Lanka</span>
+                <span class="exp-date">04/2006 – 01/2012</span>
+            </div>
+            <div class="exp-sub">Customer Engineer · <span class="text-muted">www.dmselectronics.com</span></div>
+            <ul class="exp-desc">
+                <li>Technical support for HP enterprise servers (ProLiant, Blade systems, EVA) and mission‑critical products.</li>
+                <li>Symantec disaster recovery solutions: VERITAS Backup Exec 10d‑12.5.</li>
+            </ul>
+            <div style="margin-top:0.3rem; font-size:0.95rem; color:#1f3f5c;">
+                <strong>Major projects:</strong>
+                <span class="project-list">
+                    <span><strong>·</strong> Sri Lankan Airlines – server consolidation &amp; backup</span>
+                    <span><strong>·</strong> Ministry of Finance &amp; Treasury (Maldives) – SAP project</span>
+                    <span><strong>·</strong> BodyLine (MAS Holdings)</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- BC Computers -->
+        <div class="exp-block">
+            <div class="exp-header">
+                <span class="exp-company"><i class="fas fa-server"></i> BC Computers Ltd · Colombo 02, Sri Lanka</span>
+                <span class="exp-date">06/2003 – 02/2006</span>
+            </div>
+            <div class="exp-sub">Systems Engineer</div>
+            <ul class="exp-desc">
+                <li>Maintained Unisys Aquanta/ES/SMP/U/GPS servers, RAID, SCSI controllers.</li>
+                <li>System tuning, performance analysis, backup/restore for Bank of Ceylon, People's Bank, Jinasena (Pvt) Ltd., Bartleet &amp; Co.</li>
+                <li>Managed IBM xSeries, Sun Fire servers, VERITAS Clustering &amp; NetBackup for eServices Lanka EDI project.</li>
+            </ul>
+        </div>
+
+        <!-- API Trades -->
+        <div class="exp-block">
+            <div class="exp-header">
+                <span class="exp-company"><i class="fas fa-industry"></i> API Trades (Pvt) Ltd · Colombo 03, Sri Lanka</span>
+                <span class="exp-date">11/2002 – 06/2003</span>
+            </div>
+            <div class="exp-sub">Trainee Engineer</div>
+            <ul class="exp-desc">
+                <li>Installation, technical &amp; customer support for industrial machinery (Markem printers, Labell filling machines, PLCs).</li>
+            </ul>
+        </div>
+
+        <!-- ===== EDUCATION ===== -->
+        <h2><i class="fas fa-graduation-cap" style="margin-right:0.5rem; color:#1f6390;"></i>Education</h2>
+        <div class="edu-grid">
+            <div class="edu-item">
+                <span class="degree">MSc in Information &amp; Communication Technology</span>
+                <span class="inst">University of Peradeniya, Sri Lanka</span>
+                <span class="year">2007 (partial completion)</span>
+            </div>
+            <div class="edu-item">
+                <span class="degree">Graduate Diploma – CEI Part 2</span>
+                <span class="inst">Engineering Council, UK (BEng Hons equiv. in Electronic &amp; Telecomm.)</span>
+                <span class="year">2004</span>
+                <span class="note">Project: Microcontroller‑based telephone call data processing, indicating &amp; recording system (hardware + software)</span>
+            </div>
+            <div class="edu-item">
+                <span class="degree">Engineering Council Certificate – CEI Part 1</span>
+                <span class="inst">Engineering Council, UK</span>
+                <span class="year">2001</span>
+            </div>
+            <div class="edu-item">
+                <span class="degree">National Diploma in Engineering Sciences (NDES)</span>
+                <span class="inst">TTI Katunayake, Sri Lanka · Electrical, Electronic &amp; Telecomm. Engineering (4‑year sandwich)</span>
+                <span class="year">1997 batch</span>
+            </div>
+        </div>
+
+        <!-- ===== CERTIFICATIONS & MEMBERSHIPS ===== -->
+        <h2><i class="fas fa-certificate" style="margin-right:0.5rem; color:#1f6390;"></i>Certifications &amp; Memberships</h2>
+        <div class="two-col">
+            <ul class="cert-list">
+                <li><strong>MIET</strong> (Member of the Institution of Engineering &amp; Technology) – UK, since 2005 (formerly MIEE)</li>
+                <li><strong>IELTS</strong> – General Training, Band 6.5 (Listening 6.5, Reading 6.0, Writing 7.0, Speaking 6.5) – British Council, 30 April 2010</li>
+                <li><strong>Python for Beginners</strong> – University of Moratuwa, Sri Lanka</li>
+                <li><strong>Managing HP 3PAR StoreServ I &amp; II</strong> – Hewlett Packard Enterprise (Jan 2016)</li>
+                <li><strong>Microsoft SCCM Training</strong> – 10.5 hours (Nov 2021)</li>
+                <li><strong>AZ‑104: Microsoft Azure Administrator</strong> – Instructor‑led course (Nov 2024)</li>
+            </ul>
+            <div>
+                <ul class="vol-list">
+                    <li><strong>Vice President – PTA</strong> · Sri Lankan International School – Riyadh (SLISR) <span class="text-muted">2017–2019</span></li>
+                    <li><strong>Former Toastmaster / ExCom Member / Contest Chair / Gavel Club Counselor</strong> · Serendib Toastmasters Club – Riyadh (Club #00002496) <span class="text-muted">Apr 2013 – Sept 2017</span></li>
+                </ul>
+                <div class="extra-item" style="margin-top:0.6rem;">
+                    <i class="fab fa-youtube" style="color:#c4302b; margin-right:0.4rem;"></i>
+                    <strong>Video Editing</strong> (self‑taught, Adobe Premiere Pro) – YouTube channel &amp; Facebook page with <strong>65,000 followers</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ADDITIONAL ===== -->
+        <div style="margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:0.5rem 2rem; background:#fafcff; padding:0.6rem 1.2rem; border-radius:40px; border:1px solid #e2ebf5;">
+            <span><i class="fas fa-users" style="color:#1f6390;"></i> Married · two children</span>
+            <span><i class="fas fa-flag" style="color:#1f6390;"></i> Sri Lankan</span>
+            <span><i class="fas fa-calendar-check" style="color:#1f6390;"></i> Born 25 Nov 1977</span>
+            <span><i class="fas fa-file-alt" style="color:#1f6390;"></i> References &amp; portfolio available upon request</span>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footnote">
+            <span><i class="fas fa-code"></i> Built with <i class="fas fa-heart" style="color:#b22234;"></i> · hosted on GitHub</span>
+            <span>
+                <a href="mailto:indika.hia@gmail.com"><i class="fas fa-envelope"></i> indika.hia@gmail.com</a>
+                &nbsp;·&nbsp;
+                <a href="https://qiwa.sa/public/user/8a36a459-6c20-41f1-aaa5-f55804daf016" target="_blank">Qiwa</a>
+            </span>
+        </div>
+
+    </div>
+
+</body>
+</html>
